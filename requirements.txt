@@ -1,0 +1,11 @@
+fastapi[standard]
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+jinja2
+python-dotenv
+requests
+gunicorn
+alembic
+groq
