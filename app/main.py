@@ -2,11 +2,12 @@ from fastapi import FastAPI, Request, BackgroundTasks, HTTPException, Depends
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from fastapi.middleware.cors import CORSMiddleware
+import os
 
 # Change ALL imports to absolute imports (remove the dots)
-from . import schemas
-from .storage import InMemoryStorage, get_storage
-from .utils import perform_translation
+from app import schemas
+from app.storage import InMemoryStorage, get_storage
+from app.utils import perform_translation
 
 # Initialize FastAPI application
 app = FastAPI(title="Translation Service", version="1.0.0")
@@ -103,3 +104,8 @@ async def get_all_tasks(storage: InMemoryStorage = Depends(get_storage)):
             for task in tasks
         ]
     }
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run("app.main:app", host="0.0.0.0", port=port, reload=False)
